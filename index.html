@@ -19,7 +19,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: radial-gradient(circle at center, #260516 0%, #0d0209 58%, #000000 100%);
+      background: radial-gradient(circle at center, #220616 0%, #09020a 65%, #000000 100%);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       touch-action: none;
       -webkit-user-select: none;
@@ -37,7 +37,7 @@
       top: 12%;
       left: 50%;
       width: min(92vw, 460px);
-      transform: translate(-50%, -84%);
+      transform: translate(-50%, -92%);
       pointer-events: none;
       z-index: 6;
       opacity: 0;
@@ -53,19 +53,19 @@
       height: auto;
       overflow: visible;
       filter:
-        drop-shadow(0 0 8px rgba(255, 65, 125, 0.85))
-        drop-shadow(0 0 18px rgba(255, 30, 95, 0.45));
+        drop-shadow(0 0 8px rgba(255, 77, 121, 0.85))
+        drop-shadow(0 0 18px rgba(255, 46, 99, 0.45));
     }
     .crown-text {
       font-family: "Marck Script", Georgia, "Segoe Script", cursive;
-      font-size: 31px;
+      font-size: 29px;
       letter-spacing: 0.6px;
       fill: url(#crownGrad);
     }
     .crown-heart {
-      fill: #ff2e6a;
+      fill: #ff2e63;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: 23px;
+      font-size: 22px;
       animation: heartGlow 1.9s ease-in-out infinite;
     }
     .crown-star {
@@ -81,8 +81,8 @@
       50% { transform: translateY(-6px); }
     }
     @keyframes heartGlow {
-      0%, 100% { fill: #ff2e6a; opacity: 0.92; }
-      45% { fill: #ff8fb1; opacity: 1; }
+      0%, 100% { fill: #ff2e63; opacity: 0.92; }
+      45% { fill: #ff85a8; opacity: 1; }
     }
     @keyframes starTwinkle {
       0%, 100% { opacity: 0.35; }
@@ -104,11 +104,11 @@
       max-width: min(82vw, 320px);
       padding: 8px 16px;
       border-radius: 999px;
-      background: rgba(42, 6, 24, 0.72);
-      border: 1px solid rgba(255, 145, 185, 0.48);
+      background: rgba(34, 6, 22, 0.78);
+      border: 1px solid rgba(255, 133, 168, 0.52);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      color: #fff2f7;
+      color: #fff5f8;
       font-size: clamp(14px, 3.8vw, 17px);
       font-weight: 600;
       letter-spacing: 0.2px;
@@ -116,11 +116,11 @@
       line-height: 1.25;
       white-space: nowrap;
       text-shadow:
-        0 0 10px rgba(255, 65, 130, 0.8),
+        0 0 10px rgba(255, 77, 121, 0.8),
         0 1px 2px rgba(0, 0, 0, 0.5);
       box-shadow:
-        0 4px 20px rgba(255, 42, 109, 0.28),
-        inset 0 0 12px rgba(255, 120, 165, 0.14);
+        0 4px 20px rgba(255, 46, 99, 0.28),
+        inset 0 0 12px rgba(255, 133, 168, 0.14);
       transform: translate(-50%, -50%) scale(0.6);
       animation: floatCompliment 3.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       will-change: transform, opacity;
@@ -154,8 +154,8 @@
       left: 0;
       top: 0;
       font-size: var(--size, 14px);
-      color: var(--col, #ff7eb0);
-      text-shadow: 0 0 8px var(--col, #ff477e);
+      color: var(--col, #ff85a8);
+      text-shadow: 0 0 8px var(--col, #ff4d79);
       transform: translate(-50%, -50%);
       animation: burstSpark var(--dur, 1.05s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
       will-change: transform, opacity;
@@ -176,13 +176,13 @@
       bottom: calc(20px + env(safe-area-inset-bottom, 0px));
       left: 50%;
       transform: translateX(-50%);
-      color: rgba(255, 195, 215, 0.62);
+      color: rgba(255, 190, 210, 0.55);
       font-size: 13px;
-      letter-spacing: 0.35px;
+      letter-spacing: 0.4px;
       pointer-events: none;
       text-align: center;
       white-space: nowrap;
-      transition: opacity 0.9s ease;
+      transition: opacity 1s ease;
       z-index: 6;
     }
   </style>
@@ -203,9 +203,9 @@
         <defs>
           <path id="crownArcPath" d="M 16 96 Q 230 12 444 96" fill="none" />
           <linearGradient id="crownGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#ffd1e1" />
-            <stop offset="50%" stop-color="#fff8fb" />
-            <stop offset="100%" stop-color="#ffbfd6" />
+            <stop offset="0%" stop-color="#ffbfd0" />
+            <stop offset="50%" stop-color="#fff5f8" />
+            <stop offset="100%" stop-color="#ffa6c1" />
           </linearGradient>
         </defs>
         <text class="crown-text">
@@ -213,8 +213,8 @@
             от Пономарева Михаила <tspan class="crown-heart">♥</tspan>
           </textPath>
         </text>
-        <circle class="crown-star" cx="56" cy="60" r="2.1" />
-        <circle class="crown-star delay" cx="404" cy="60" r="2.1" />
+        <circle class="crown-star" cx="34" cy="70" r="2.1" />
+        <circle class="crown-star delay" cx="426" cy="70" r="2.1" />
         <circle class="crown-star delay" cx="230" cy="24" r="1.7" />
       </svg>
     </div>
@@ -227,7 +227,7 @@
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-    // Комплименты при нажатии (легко дополнять своими!)
+    // Комплименты при нажатии (легко дополнять своими)
     const compliments = [
       "Ты самая красивая ✨",
       "Ты умница 💖",
@@ -251,8 +251,8 @@
       "Ты всегда можешь на меня положиться 🤝"
     ];
 
+    // 61 язык (плюс два дополнительных акцента на русском)
     const phrases = [
-      "Алина, я тебя люблю",
       "Алина, я тебя люблю",
       "Алина, я тебя люблю",
       "Алина, я тебя люблю",
@@ -318,116 +318,29 @@
       "Alina, kei te aroha au ki a koe"
     ];
 
-    const ribbonColors = [
-      { text: "#ffe4ed", glow: "#ff2a6d" },
-      { text: "#ffbfd4", glow: "#ff1f5a" },
-      { text: "#ffd6e6", glow: "#ff477e" },
-      { text: "#ff9fc2", glow: "#e01a59" },
-      { text: "#fff0f5", glow: "#ff3377" }
+    const colors = [
+      "#ff2e63",
+      "#ff4d79",
+      "#ff6b95",
+      "#ff85a8",
+      "#ffa6c1",
+      "#ff3b8d",
+      "#ff5c8a",
+      "#ffbfd0"
     ];
 
-    // Классический параметрический контур сердца
-    function heartX(t) {
-      return 16 * Math.pow(Math.sin(t), 3);
-    }
-    function heartY(t) {
-      return 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
-    }
+    const CANVAS_W = 512;
+    const CANVAS_H = 104;
+    const SPRITE_ASPECT = CANVAS_H / CANVAS_W;
+    const HEART_SCALE = 1.65;
+    const Y_CENTER_OFFSET = -0.11;
 
-    const SCALE = 0.11;
-    const Y_SHIFT = 2.55;
-
-    const POLY_N = 360;
-    const polyPts = [];
-    for (let i = 0; i < POLY_N; i++) {
-      const t = (i / POLY_N) * Math.PI * 2;
-      polyPts.push({ x: heartX(t), y: heartY(t) });
-    }
-
-    const HALF_N = 600;
-    const rightHalf = [];
-    let peakIdx = 0;
-    let peakY = -Infinity;
-    for (let i = 0; i <= HALF_N; i++) {
-      const t = (i / HALF_N) * Math.PI;
-      const p = { x: heartX(t), y: heartY(t) };
-      rightHalf.push(p);
-      if (p.y > peakY) {
-        peakY = p.y;
-        peakIdx = i;
-      }
-    }
-
-    const innerWall = rightHalf.slice(0, peakIdx + 1);
-    const outerWall = rightHalf.slice(peakIdx);
-    const Y_CLEFT = innerWall[0].y;
-
-    function interpX(wall, targetY) {
-      const ascending = wall[wall.length - 1].y > wall[0].y;
-      if (ascending) {
-        if (targetY <= wall[0].y) return wall[0].x;
-        if (targetY >= wall[wall.length - 1].y) return wall[wall.length - 1].x;
-        for (let i = 0; i < wall.length - 1; i++) {
-          const a = wall[i], b = wall[i + 1];
-          if (targetY >= a.y && targetY <= b.y) {
-            const k = (b.y - a.y) > 1e-9 ? (targetY - a.y) / (b.y - a.y) : 0;
-            return a.x + (b.x - a.x) * k;
-          }
-        }
-      } else {
-        if (targetY >= wall[0].y) return wall[0].x;
-        if (targetY <= wall[wall.length - 1].y) return wall[wall.length - 1].x;
-        for (let i = 0; i < wall.length - 1; i++) {
-          const a = wall[i], b = wall[i + 1];
-          if (targetY <= a.y && targetY >= b.y) {
-            const k = (a.y - b.y) > 1e-9 ? (a.y - targetY) / (a.y - b.y) : 0;
-            return a.x + (b.x - a.x) * k;
-          }
-        }
-      }
-      return 0;
-    }
-
-    function distToHeart(px, py) {
-      let minSq = Infinity;
-      for (let i = 0; i < POLY_N; i++) {
-        const a = polyPts[i];
-        const b = polyPts[(i + 1) % POLY_N];
-        const abx = b.x - a.x;
-        const aby = b.y - a.y;
-        const lenSq = abx * abx + aby * aby;
-        const u = lenSq > 0 ? Math.max(0, Math.min(1, ((px - a.x) * abx + (py - a.y) * aby) / lenSq)) : 0;
-        const dx = px - (a.x + abx * u);
-        const dy = py - (a.y + aby * u);
-        const dSq = dx * dx + dy * dy;
-        if (dSq < minSq) minSq = dSq;
-      }
-      return Math.sqrt(minSq);
-    }
-
-    function calcZ(x, y, xOut, zSign, factor = 0.72) {
-      if (zSign === 0) return 0;
-      const d = distToHeart(x, y);
-      return zSign * factor * Math.sqrt(Math.max(0, d * Math.max(0, xOut)));
-    }
-
-    function getSliceParams(y, mode) {
-      const xOut = interpX(outerWall, y);
-      if (mode === 'body') {
-        return { cx: 0, rx: xOut, xOut };
-      }
-      const xIn = y <= Y_CLEFT ? 0 : interpX(innerWall, y);
-      const cx = (xIn + xOut) * 0.5;
-      const rx = Math.max(0.05, (xOut - xIn) * 0.5);
-      return { cx: mode === 'left' ? -cx : cx, rx, xOut };
-    }
-
-    // Сцена, камера, рендерер
+    // Сцена, туман для глубины, камера, рендерер
     const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog('#19030f', 4.5, 9.0);
+    scene.fog = new THREE.Fog('#16040e', 4.5, 8.5);
 
     const camera = new THREE.PerspectiveCamera(
-      46,
+      55,
       window.innerWidth / window.innerHeight,
       0.1,
       100
@@ -435,11 +348,13 @@
 
     function getIdealDistance() {
       const aspect = window.innerWidth / window.innerHeight;
-      const halfTanV = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
+      const vFovRad = THREE.MathUtils.degToRad(camera.fov);
+      const halfTanV = Math.tan(vFovRad / 2);
       const halfTanH = halfTanV * aspect;
+
       // Небольшой запас сверху, чтобы свободно поместилась дуга-подпись
-      const distV = 1.92 / (halfTanV * 0.74);
-      const distH = 1.88 / (halfTanH * 0.85);
+      const distV = 2.12 / (halfTanV * 0.72);
+      const distH = 1.96 / (halfTanH * 0.88);
       return Math.max(distV, distH);
     }
 
@@ -452,392 +367,263 @@
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     document.body.appendChild(renderer.domElement);
 
+    // Управление камерой (свайпы + зум)
     const controls = new OrbitControls(camera, renderer.domElement);
-    controls.target.set(0, 0.16, 0);
+    controls.target.set(0, 0.22, 0);
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
     controls.enablePan = false;
-    controls.minDistance = idealDist * 0.45;
-    controls.maxDistance = idealDist * 2.0;
+    controls.minDistance = idealDist * 0.48;
+    controls.maxDistance = idealDist * 1.9;
     controls.autoRotate = true;
-    controls.autoRotateSpeed = 0.65;
+    controls.autoRotateSpeed = 1.0;
+
+    // Генерация текстуры с автоподбором шрифта и поддержкой RTL
+    function createTextMaterial(text, color, isInner = false) {
+      const canvas = document.createElement('canvas');
+      canvas.width = CANVAS_W;
+      canvas.height = CANVAS_H;
+      const ctx = canvas.getContext('2d');
+
+      ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+      ctx.direction = /[\u0590-\u08FF]/.test(text) ? 'rtl' : 'ltr';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      let fontSize = 38;
+      const fontFamily = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+      ctx.font = `600 ${fontSize}px ${fontFamily}`;
+
+      const maxWidth = CANVAS_W - 44;
+      const textWidth = ctx.measureText(text).width;
+      if (textWidth > maxWidth) {
+        fontSize = Math.max(20, Math.floor(fontSize * (maxWidth / textWidth)));
+        ctx.font = `600 ${fontSize}px ${fontFamily}`;
+      }
+
+      // Неоновое свечение
+      ctx.shadowColor = color;
+      ctx.shadowBlur = isInner ? 12 : 16;
+      ctx.fillStyle = color;
+      ctx.fillText(text, CANVAS_W / 2, CANVAS_H / 2 + 1);
+
+      // Чёткая середина букв
+      ctx.shadowBlur = 4;
+      ctx.fillStyle = isInner ? '#ffdbe6' : '#fff5f8';
+      ctx.fillText(text, CANVAS_W / 2, CANVAS_H / 2 + 1);
+
+      const texture = new THREE.CanvasTexture(canvas);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.needsUpdate = true;
+
+      return new THREE.SpriteMaterial({
+        map: texture,
+        transparent: true,
+        opacity: isInner ? 0.82 : 0.96,
+        depthWrite: false,
+        blending: THREE.NormalBlending,
+        fog: true
+      });
+    }
+
+    const outerMaterials = phrases.map((phrase, idx) =>
+      createTextMaterial(phrase, idx < 3 ? '#ff2a5f' : colors[idx % colors.length], false)
+    );
+    const innerMaterials = phrases.map((phrase, idx) =>
+      createTextMaterial(phrase, colors[(idx + 2) % colors.length], true)
+    );
+
+    // Перемешанная колода индексов, чтобы все языки равномерно повторялись
+    function makeShuffledPool(total, mod) {
+      const pool = [];
+      while (pool.length < total) {
+        const batch = Array.from({ length: mod }, (_, i) => i);
+        for (let i = batch.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [batch[i], batch[j]] = [batch[j], batch[i]];
+        }
+        pool.push(...batch);
+      }
+      return pool;
+    }
+
+    // Уравнение Таубина (f < 0 внутри, f > 0 снаружи)
+    function heartImplicit(x, y, z) {
+      const a = x * x + (9 / 4) * z * z + y * y - 1;
+      return a * a * a - x * x * y * y * y - (9 / 80) * z * z * y * y * y;
+    }
+
+    // Поиск точного радиуса до поверхности сердца вдоль направления (dx, dy, dz)
+    function solveHeartRadius(dx, dy, dz) {
+      let lo = 0;
+      let hi = 2.0;
+      for (let i = 0; i < 22; i++) {
+        const mid = (lo + hi) * 0.5;
+        if (heartImplicit(dx * mid, dy * mid, dz * mid) < 0) {
+          lo = mid;
+        } else {
+          hi = mid;
+        }
+      }
+      return (lo + hi) * 0.5;
+    }
+
+    // Генерация равномерных направлений по сфере Фибоначчи
+    function generateHeartCandidates(rayCount, radialScaleFn, phaseOffset = 0) {
+      const candidates = [];
+      const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+      for (let i = 0; i < rayCount; i++) {
+        const zDir = 1 - ((i + 0.5) / rayCount) * 2;
+        const ringRadius = Math.sqrt(Math.max(0, 1 - zDir * zDir));
+        const theta = goldenAngle * i + phaseOffset;
+
+        // Поворачиваем ось полюсов в глубину (z), чтобы верх и низ были ровными
+        const dx = Math.cos(theta) * ringRadius;
+        const dy = Math.sin(theta) * ringRadius;
+        const dz = zDir;
+
+        const r = solveHeartRadius(dx, dy, dz) * radialScaleFn();
+        candidates.push(new THREE.Vector3(
+          dx * r * HEART_SCALE,
+          (dy * r + Y_CENTER_OFFSET) * HEART_SCALE,
+          dz * r * HEART_SCALE
+        ));
+      }
+      return candidates;
+    }
+
+    // Выборка максимально равномерно распределённых точек (farthest-point sampling)
+    function selectEvenPoints(candidates, count) {
+      const n = candidates.length;
+      const target = Math.min(count, n);
+      const selected = [];
+      const minDistSq = new Float32Array(n);
+      minDistSq.fill(Infinity);
+
+      let nextIdx = Math.floor(Math.random() * n);
+      for (let s = 0; s < target; s++) {
+        const p = candidates[nextIdx];
+        selected.push(p);
+        minDistSq[nextIdx] = -1;
+
+        let bestIdx = 0;
+        let bestDist = -1;
+        for (let i = 0; i < n; i++) {
+          if (minDistSq[i] < 0) continue;
+          const c = candidates[i];
+          const dx = c.x - p.x;
+          const dy = c.y - p.y;
+          const dz = c.z - p.z;
+          const d2 = dx * dx + dy * dy + dz * dz;
+          if (d2 < minDistSq[i]) minDistSq[i] = d2;
+          if (minDistSq[i] > bestDist) {
+            bestDist = minDistSq[i];
+            bestIdx = i;
+          }
+        }
+        nextIdx = bestIdx;
+      }
+      return selected;
+    }
 
     const heartGroup = new THREE.Group();
     scene.add(heartGroup);
 
-    // 1. Внутреннее светящееся рубиновое 3D-сердце
-    function buildCorePart(yStart, yEnd, ySteps, mode, segs, capBottom, capTop) {
-      const positions = [];
-      const indices = [];
-      const rowStride = segs + 1;
+    const spritesData = [];
+    let maxHeartY = 1.85;
 
-      for (let r = 0; r <= ySteps; r++) {
-        const y = yStart + (yEnd - yStart) * (r / ySteps);
-        const { cx, rx, xOut } = getSliceParams(y, mode);
+    // Внешняя оболочка: 520 плотно и равномерно расставленных фраз
+    const outerPoints = selectEvenPoints(
+      generateHeartCandidates(3600, () => 0.99 + Math.random() * 0.03, 0),
+      520
+    );
+    const outerPool = makeShuffledPool(outerPoints.length, outerMaterials.length);
 
-        for (let j = 0; j <= segs; j++) {
-          const theta = Math.PI - (j / segs) * Math.PI * 2;
-          const sinT = Math.sin(theta);
-          const cosT = Math.cos(theta);
-          const zSign = (j === 0 || j === segs) ? 0 : (sinT >= 0 ? 1 : -1);
+    outerPoints.forEach((basePos, idx) => {
+      const sprite = new THREE.Sprite(outerMaterials[outerPool[idx]]);
+      sprite.position.copy(basePos);
+      const baseScale = 0.50 + Math.random() * 0.16;
+      sprite.scale.set(baseScale, baseScale * SPRITE_ASPECT, 1);
 
-          const xSurf = cx + rx * cosT;
-          const zSurf = calcZ(xSurf, y, xOut, zSign, 0.72);
+      const topEdge = basePos.y + baseScale * SPRITE_ASPECT * 0.5;
+      if (topEdge > maxHeartY) maxHeartY = topEdge;
 
-          const x = cx + (xSurf - cx) * 0.90;
-          const z = zSurf * 0.87;
-          positions.push(x * SCALE, (y + Y_SHIFT) * SCALE, z * SCALE);
-        }
-      }
-
-      for (let r = 0; r < ySteps; r++) {
-        for (let j = 0; j < segs; j++) {
-          const a = r * rowStride + j;
-          const b = a + 1;
-          const c = (r + 1) * rowStride + j + 1;
-          const d = (r + 1) * rowStride + j;
-          indices.push(a, b, c, a, c, d);
-        }
-      }
-
-      if (capBottom) {
-        const centerIdx = positions.length / 3;
-        const p = getSliceParams(yStart, mode);
-        positions.push(p.cx * SCALE, (yStart + Y_SHIFT - 0.12) * SCALE, 0);
-        for (let j = 0; j < segs; j++) {
-          indices.push(centerIdx, j + 1, j);
-        }
-      }
-
-      if (capTop) {
-        const centerIdx = positions.length / 3;
-        const p = getSliceParams(yEnd, mode);
-        positions.push(p.cx * SCALE, (yEnd + Y_SHIFT + 0.08) * SCALE, 0);
-        const topStart = ySteps * rowStride;
-        for (let j = 0; j < segs; j++) {
-          indices.push(centerIdx, topStart + j, topStart + j + 1);
-        }
-      }
-
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-      geo.setIndex(indices);
-      geo.computeVertexNormals();
-      return geo;
-    }
-
-    const coreMaterial = new THREE.ShaderMaterial({
-      uniforms: {
-        uPulse: { value: 0.0 }
-      },
-      vertexShader: `
-        varying vec3 vNormalView;
-        varying vec3 vViewPos;
-        void main() {
-          vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
-          vViewPos = mvPos.xyz;
-          vec3 n = normalMatrix * normal;
-          vNormalView = length(n) > 1e-5 ? normalize(n) : vec3(0.0, 0.0, 1.0);
-          gl_Position = projectionMatrix * mvPos;
-        }
-      `,
-      fragmentShader: `
-        uniform float uPulse;
-        varying vec3 vNormalView;
-        varying vec3 vViewPos;
-        void main() {
-          vec3 viewDir = normalize(-vViewPos);
-          float ndotv = clamp(dot(normalize(vNormalView), viewDir), 0.0, 1.0);
-          float rim = pow(1.0 - ndotv, 2.1);
-          vec3 deepRuby = vec3(0.11, 0.012, 0.05);
-          vec3 brightRose = vec3(1.0, 0.14, 0.42);
-          vec3 color = mix(deepRuby, brightRose, rim * (0.78 + uPulse * 0.45));
-          gl_FragColor = vec4(color, 1.0);
-        }
-      `
-    });
-
-    heartGroup.add(new THREE.Mesh(buildCorePart(-16.85, Y_CLEFT, 26, 'body', 64, true, false), coreMaterial));
-    heartGroup.add(new THREE.Mesh(buildCorePart(Y_CLEFT, 11.86, 16, 'right', 44, false, true), coreMaterial));
-    heartGroup.add(new THREE.Mesh(buildCorePart(Y_CLEFT, 11.86, 16, 'left', 44, false, true), coreMaterial));
-
-    // Перемешанная колода для языков на лентах
-    let phraseDeck = [];
-    let deckPos = 0;
-    function nextPhrase() {
-      if (deckPos >= phraseDeck.length) {
-        phraseDeck = Array.from({ length: phrases.length }, (_, i) => i);
-        for (let i = phraseDeck.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [phraseDeck[i], phraseDeck[j]] = [phraseDeck[j], phraseDeck[i]];
-        }
-        deckPos = 0;
-      }
-      return phrases[phraseDeck[deckPos++]];
-    }
-
-    function drawMiniHeart(ctx, cx, cy, s, color) {
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.beginPath();
-      ctx.moveTo(0, s * 0.55);
-      ctx.bezierCurveTo(s * 0.95, -s * 0.05, s * 0.85, -s * 0.72, 0, -s * 0.22);
-      ctx.bezierCurveTo(-s * 0.85, -s * 0.72, -s * 0.95, -s * 0.05, 0, s * 0.55);
-      ctx.closePath();
-      ctx.shadowColor = color;
-      ctx.shadowBlur = 9;
-      ctx.fillStyle = color;
-      ctx.fill();
-      ctx.restore();
-    }
-
-    const maxTexSize = Math.min(4096, renderer.capabilities.maxTextureSize || 2048);
-
-    function createRibbonTexture(exactAspect, palette, isRussianAccent) {
-      const targetH = 72;
-      const canvasW = Math.min(maxTexSize, Math.max(256, Math.round(exactAspect * targetH)));
-      const canvasH = Math.max(32, Math.round(canvasW / Math.max(1.5, exactAspect)));
-
-      const canvas = document.createElement('canvas');
-      canvas.width = canvasW;
-      canvas.height = canvasH;
-      const ctx = canvas.getContext('2d');
-
-      const fontFamily = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
-      let fontSize = Math.round(canvasH * 0.57);
-      let heartSize = Math.round(canvasH * 0.16);
-      let baseSep = Math.round(canvasH * 0.62);
-
-      const items = [];
-      let totalTextW = 0;
-
-      ctx.font = `600 ${fontSize}px ${fontFamily}`;
-
-      while (true) {
-        const text = (items.length === 0 && isRussianAccent) ? phrases[0] : nextPhrase();
-        const w = ctx.measureText(text).width;
-        if (items.length > 0 && (totalTextW + w + (items.length + 1) * baseSep) > canvasW * 1.04) {
-          break;
-        }
-        items.push({ text, w });
-        totalTextW += w;
-        if (totalTextW + items.length * baseSep >= canvasW * 0.96) {
-          break;
-        }
-      }
-
-      if (items.length === 1 && items[0].w + baseSep * 0.8 > canvasW) {
-        const fitRatio = (canvasW - baseSep * 0.8) / items[0].w;
-        fontSize = Math.max(14, Math.floor(fontSize * Math.max(0.55, fitRatio)));
-        ctx.font = `600 ${fontSize}px ${fontFamily}`;
-        items[0].w = ctx.measureText(items[0].text).width;
-        totalTextW = items[0].w;
-      }
-
-      const sepW = Math.max(10, (canvasW - totalTextW) / items.length);
-      const midY = canvasH * 0.52;
-
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-
-      let cursorX = 0;
-      for (let i = 0; i < items.length; i++) {
-        const item = items[i];
-        const isRu = item.text === phrases[0];
-
-        drawMiniHeart(ctx, cursorX + sepW * 0.5, midY, heartSize, isRu ? '#ff2a5f' : '#ff4d84');
-        cursorX += sepW;
-
-        ctx.save();
-        ctx.direction = /[\u0590-\u08FF]/.test(item.text) ? 'rtl' : 'ltr';
-        ctx.font = `${isRu ? 700 : 600} ${fontSize}px ${fontFamily}`;
-
-        const tx = cursorX + item.w * 0.5;
-        ctx.shadowColor = isRu ? '#ff1f5a' : palette.glow;
-        ctx.shadowBlur = isRu ? 13 : 10;
-        ctx.fillStyle = isRu ? '#fff5f8' : palette.text;
-        ctx.fillText(item.text, tx, midY);
-
-        ctx.shadowBlur = 3;
-        ctx.fillStyle = isRu ? '#ffffff' : '#ffeef4';
-        ctx.fillText(item.text, tx, midY);
-        ctx.restore();
-
-        cursorX += item.w;
-      }
-
-      const texture = new THREE.CanvasTexture(canvas);
-      texture.colorSpace = THREE.SRGBColorSpace;
-      texture.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
-      texture.minFilter = THREE.LinearMipmapLinearFilter;
-      texture.magFilter = THREE.LinearFilter;
-      texture.needsUpdate = true;
-      return texture;
-    }
-
-    function buildHalfRibbon(yCenter, h, mode, sideSign, segs, palette, isRussianAccent) {
-      const yBot = yCenter - h * 0.5;
-      const yTop = yCenter + h * 0.5;
-      const pBot = getSliceParams(yBot, mode);
-      const pTop = getSliceParams(yTop, mode);
-
-      const positions = [];
-      const uvs = [];
-      const indices = [];
-      const arcLens = [0];
-
-      let prevXm = 0, prevYm = 0, prevZm = 0;
-      let slantSum = 0;
-
-      for (let j = 0; j <= segs; j++) {
-        const frac = j / segs;
-        const theta = sideSign > 0 ? Math.PI * (1 - frac) : -Math.PI * frac;
-        const cosT = Math.cos(theta);
-        const sinT = Math.sin(theta);
-        const zSign = (j === 0 || j === segs) ? 0 : (sinT >= 0 ? 1 : -1);
-
-        const xb = pBot.cx + pBot.rx * cosT;
-        const zb = calcZ(xb, yBot, pBot.xOut, zSign, 0.72);
-        const xt = pTop.cx + pTop.rx * cosT;
-        const zt = calcZ(xt, yTop, pTop.xOut, zSign, 0.72);
-
-        const vxB = xb * SCALE, vyB = (yBot + Y_SHIFT) * SCALE, vzB = zb * SCALE;
-        const vxT = xt * SCALE, vyT = (yTop + Y_SHIFT) * SCALE, vzT = zt * SCALE;
-
-        positions.push(vxB, vyB, vzB, vxT, vyT, vzT);
-        slantSum += Math.hypot(vxT - vxB, vyT - vyB, vzT - vzB);
-
-        const xm = (vxB + vxT) * 0.5;
-        const ym = (vyB + vyT) * 0.5;
-        const zm = (vzB + vzT) * 0.5;
-        if (j > 0) {
-          arcLens.push(arcLens[j - 1] + Math.hypot(xm - prevXm, ym - prevYm, zm - prevZm));
-        }
-        prevXm = xm; prevYm = ym; prevZm = zm;
-      }
-
-      const totalArc = arcLens[segs];
-      const avgRibbonH = slantSum / (segs + 1);
-      const exactAspect = totalArc / Math.max(1e-4, avgRibbonH);
-
-      for (let j = 0; j <= segs; j++) {
-        const u = totalArc > 0 ? arcLens[j] / totalArc : j / segs;
-        uvs.push(u, 0, u, 1);
-      }
-
-      for (let j = 0; j < segs; j++) {
-        const a = j * 2;
-        const b = a + 2;
-        const c = a + 3;
-        const d = a + 1;
-        indices.push(a, b, c, a, c, d);
-      }
-
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-      geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
-      geo.setIndex(indices);
-
-      const tex = createRibbonTexture(exactAspect, palette, isRussianAccent);
-      const mat = new THREE.MeshBasicMaterial({
-        map: tex,
-        transparent: true,
-        depthWrite: false,
-        side: THREE.FrontSide,
-        fog: true
+      heartGroup.add(sprite);
+      spritesData.push({
+        sprite,
+        basePos,
+        dir: basePos.clone().normalize(),
+        phase: Math.random() * Math.PI * 2,
+        baseScale,
+        depthFactor: 1.0
       });
-
-      const mesh = new THREE.Mesh(geo, mat);
-      mesh.renderOrder = 2;
-      return mesh;
-    }
-
-    // 2. Ленты с фразами по всему объёму сердца
-    const bodyRings = [
-      { y: -14.1, h: 0.78 },
-      { y: -12.9, h: 0.84 },
-      { y: -11.65, h: 0.86 },
-      { y: -10.4, h: 0.88 },
-      { y: -9.15, h: 0.88 },
-      { y: -7.9, h: 0.88 },
-      { y: -6.65, h: 0.88 },
-      { y: -5.4, h: 0.88 },
-      { y: -4.15, h: 0.88 },
-      { y: -2.9, h: 0.88 },
-      { y: -1.65, h: 0.88 },
-      { y: -0.4, h: 0.88 },
-      { y: 0.85, h: 0.88 },
-      { y: 2.1, h: 0.88 },
-      { y: 3.32, h: 0.88 },
-      { y: 4.46, h: 0.82 }
-    ];
-
-    const lobeRings = [
-      { y: 5.82, h: 0.82 },
-      { y: 7.0, h: 0.84 },
-      { y: 8.2, h: 0.84 },
-      { y: 9.38, h: 0.80 },
-      { y: 10.48, h: 0.72 },
-      { y: 11.35, h: 0.48 }
-    ];
-
-    bodyRings.forEach((ring, i) => {
-      const palette = ribbonColors[i % ribbonColors.length];
-      const ruAccent = i === 11 || i === 13 || i === 7;
-      heartGroup.add(buildHalfRibbon(ring.y, ring.h, 'body', +1, 48, palette, ruAccent));
-      heartGroup.add(buildHalfRibbon(ring.y, ring.h, 'body', -1, 48, palette, ruAccent));
     });
 
-    lobeRings.forEach((ring, i) => {
-      const palette = ribbonColors[(i + 2) % ribbonColors.length];
-      const ruAccent = i === 2;
-      heartGroup.add(buildHalfRibbon(ring.y, ring.h, 'right', +1, 32, palette, ruAccent));
-      heartGroup.add(buildHalfRibbon(ring.y, ring.h, 'right', -1, 32, palette, ruAccent));
-      heartGroup.add(buildHalfRibbon(ring.y, ring.h, 'left', +1, 32, palette, ruAccent));
-      heartGroup.add(buildHalfRibbon(ring.y, ring.h, 'left', -1, 32, palette, ruAccent));
+    // Внутренний слой: 240 фраз, чтобы при любом угле не было «дыр»
+    const innerPoints = selectEvenPoints(
+      generateHeartCandidates(1400, () => 0.65 + Math.random() * 0.16, 1.37),
+      240
+    );
+    const innerPool = makeShuffledPool(innerPoints.length, innerMaterials.length);
+
+    innerPoints.forEach((basePos, idx) => {
+      const sprite = new THREE.Sprite(innerMaterials[innerPool[idx]]);
+      sprite.position.copy(basePos);
+      const baseScale = 0.38 + Math.random() * 0.12;
+      sprite.scale.set(baseScale, baseScale * SPRITE_ASPECT, 1);
+
+      heartGroup.add(sprite);
+      spritesData.push({
+        sprite,
+        basePos,
+        dir: basePos.clone().normalize(),
+        phase: Math.random() * Math.PI * 2,
+        baseScale,
+        depthFactor: 0.85
+      });
     });
 
-    // 3. Неоновый контур из искр
-    const rimCount = 720;
-    const rimPositions = new Float32Array(rimCount * 3);
-    for (let i = 0; i < rimCount; i++) {
-      const t = (i / rimCount) * Math.PI * 2;
-      const jitterX = (Math.random() - 0.5) * 0.25;
-      const jitterY = (Math.random() - 0.5) * 0.25;
-      const jitterZ = (Math.random() - 0.5) * 0.55;
-      rimPositions[i * 3] = (heartX(t) + jitterX) * SCALE;
-      rimPositions[i * 3 + 1] = (heartY(t) + Y_SHIFT + jitterY) * SCALE;
-      rimPositions[i * 3 + 2] = jitterZ * SCALE;
-    }
-    const rimGeo = new THREE.BufferGeometry();
-    rimGeo.setAttribute('position', new THREE.BufferAttribute(rimPositions, 3));
-    const rimMat = new THREE.PointsMaterial({
-      color: 0xff70a6,
-      size: 0.032,
+    // Светящиеся микрочастицы по контуру и внутри сердца
+    const dustPoints = generateHeartCandidates(
+      1400,
+      () => (Math.random() < 0.72 ? 0.96 + Math.random() * 0.06 : 0.45 + Math.random() * 0.45),
+      2.71
+    );
+    const dustPositions = new Float32Array(dustPoints.length * 3);
+    dustPoints.forEach((p, i) => {
+      dustPositions[i * 3] = p.x;
+      dustPositions[i * 3 + 1] = p.y;
+      dustPositions[i * 3 + 2] = p.z;
+    });
+    const dustGeo = new THREE.BufferGeometry();
+    dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPositions, 3));
+    const dustMat = new THREE.PointsMaterial({
+      color: 0xff6b9d,
+      size: 0.036,
       transparent: true,
-      opacity: 0.72,
+      opacity: 0.55,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
       fog: true
     });
-    const rimSparks = new THREE.Points(rimGeo, rimMat);
-    heartGroup.add(rimSparks);
+    const heartDust = new THREE.Points(dustGeo, dustMat);
+    heartGroup.add(heartDust);
 
-    // 4. Фоновые звёзды
+    // Фоновые звёзды (не затеняются туманом)
     const starGeo = new THREE.BufferGeometry();
-    const starCount = 320;
+    const starCount = 420;
     const starPositions = new Float32Array(starCount * 3);
     for (let i = 0; i < starCount; i++) {
-      starPositions[i * 3] = (Math.random() - 0.5) * 26;
-      starPositions[i * 3 + 1] = (Math.random() - 0.5) * 26;
-      starPositions[i * 3 + 2] = (Math.random() - 0.5) * 26;
+      starPositions[i * 3] = (Math.random() - 0.5) * 28;
+      starPositions[i * 3 + 1] = (Math.random() - 0.5) * 28;
+      starPositions[i * 3 + 2] = (Math.random() - 0.5) * 28;
     }
     starGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
     const starMat = new THREE.PointsMaterial({
-      color: 0xffb8d4,
-      size: 0.04,
+      color: 0xffb3cf,
+      size: 0.045,
       transparent: true,
-      opacity: 0.5,
+      opacity: 0.55,
       fog: false
     });
     const stars = new THREE.Points(starGeo, starMat);
@@ -863,7 +649,7 @@
     }
 
     const sparkGlyphs = ["♥", "✦", "·", "♡", "✧"];
-    const sparkColors = ["#ff4d84", "#ff8fb6", "#ffd1e3", "#ff2a6d", "#fff2f7"];
+    const sparkColors = ["#ff4d79", "#ff85a8", "#ffbfd0", "#ff2e63", "#fff5f8"];
 
     function spawnSparks(x, y) {
       const count = 9;
@@ -897,10 +683,9 @@
       bubble.className = 'compliment-bubble';
       bubble.textContent = nextCompliment();
 
-      // Удерживаем пузырёк подальше от боковых и верхних границ экрана
       const padX = Math.min(window.innerWidth * 0.28, 128);
       const safeX = Math.max(padX, Math.min(window.innerWidth - padX, x));
-      const safeY = Math.max(170, Math.min(window.innerHeight - 60, y));
+      const safeY = Math.max(150, Math.min(window.innerHeight - 60, y));
 
       const driftX = (Math.random() - 0.5) * 70;
       const rise = 105 + Math.random() * 65;
@@ -962,34 +747,46 @@
     // Анимация
     const clock = new THREE.Clock();
     const crownWorld = new THREE.Vector3();
+    const crownAnchorY = maxHeartY + 0.08;
 
     function animate() {
       requestAnimationFrame(animate);
       const dt = Math.min(clock.getDelta(), 0.05);
       const t = clock.elapsedTime;
 
-      pulseStrength *= Math.pow(0.015, dt);
+      // Плавное затухание импульса, не зависящее от частоты экрана (60/120 Гц)
+      pulseStrength *= Math.pow(0.008, dt);
 
-      const lub = Math.pow(Math.max(0, Math.sin(t * 2.7)), 6);
-      const dub = Math.pow(Math.max(0, Math.sin(t * 2.7 - 0.45)), 8);
-      const beat = 1 + 0.025 * lub + 0.016 * dub + pulseStrength * 0.09;
+      // Естественное сердцебиение
+      const beat = 1 + 0.028 * Math.sin(t * 3.1) + 0.014 * Math.sin(t * 6.2);
+      const dustExpand = beat + pulseStrength * 0.28;
+      heartDust.scale.setScalar(dustExpand);
 
-      heartGroup.scale.setScalar(beat);
-      rimSparks.scale.setScalar(1 + pulseStrength * 0.08);
-      coreMaterial.uniforms.uPulse.value = lub * 0.5 + pulseStrength;
-      rimMat.opacity = 0.65 + pulseStrength * 0.3;
+      for (let i = 0; i < spritesData.length; i++) {
+        const item = spritesData[i];
+        const floatOffset = Math.sin(t * 1.4 + item.phase) * 0.022;
+        const expand = beat + pulseStrength * 0.30 * item.depthFactor;
 
-      stars.rotation.y = t * 0.02;
+        item.sprite.position.copy(item.basePos)
+          .multiplyScalar(expand)
+          .addScaledVector(item.dir, floatOffset);
+
+        const s = item.baseScale * (1 + pulseStrength * 0.16);
+        item.sprite.scale.set(s, s * SPRITE_ASPECT, 1);
+      }
+
+      stars.rotation.y = t * 0.025;
       controls.update();
 
+      // Обновляем глубину тумана относительно текущей дистанции камеры
       const camDist = camera.position.distanceTo(controls.target);
-      scene.fog.near = Math.max(0.8, camDist + 0.1);
+      scene.fog.near = Math.max(0.5, camDist - 0.5);
       scene.fog.far = camDist + 2.8;
 
       renderer.render(scene, camera);
 
-      // Позиционируем светящуюся дугу точно над верхними долями сердца
-      crownWorld.set(0, (12.4 + Y_SHIFT) * SCALE * beat, 0);
+      // Позиционируем светящуюся дугу точно над верхушкой сердца
+      crownWorld.set(0, crownAnchorY * (beat + pulseStrength * 0.12), 0);
       crownWorld.project(camera);
 
       if (crownWorld.z > -1 && crownWorld.z < 1) {
@@ -999,7 +796,7 @@
         const crownH = crownEl.offsetHeight || 105;
 
         const clampedX = Math.max(halfW + 8, Math.min(window.innerWidth - halfW - 8, sx));
-        const clampedY = Math.max(crownH * 0.88 + 14, Math.min(window.innerHeight * 0.44, sy));
+        const clampedY = Math.max(crownH * 0.94 + 14, Math.min(window.innerHeight * 0.44, sy));
 
         crownEl.style.left = `${clampedX}px`;
         crownEl.style.top = `${clampedY}px`;
@@ -1009,21 +806,25 @@
 
     animate();
 
+    // Адаптация при изменении окна или повороте телефона
     let lastAspect = window.innerWidth / window.innerHeight;
     window.addEventListener('resize', () => {
       const w = window.innerWidth;
       const h = window.innerHeight;
       const newAspect = w / h;
+
       camera.aspect = newAspect;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
 
       idealDist = getIdealDistance();
-      controls.minDistance = idealDist * 0.45;
-      controls.maxDistance = idealDist * 2.0;
+      controls.minDistance = idealDist * 0.48;
+      controls.maxDistance = idealDist * 1.9;
 
       if (Math.abs(newAspect - lastAspect) > 0.2) {
-        camera.position.setLength(idealDist);
+        const offset = camera.position.clone().sub(controls.target);
+        offset.setLength(idealDist);
+        camera.position.copy(controls.target).add(offset);
         lastAspect = newAspect;
       }
     });
