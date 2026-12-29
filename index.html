@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Для Алины ❤️</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #1a0612 0%, #050208 70%, #000000 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .hint {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255, 182, 203, 0.55);
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      pointer-events: none;
+      text-align: center;
+      white-space: nowrap;
+      transition: opacity 1s ease;
+    }
+  </style>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="hint" id="hint">Покрути пальцем • Нажми на сердце</div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    const phrases = [
+      "Алина, я тебя люблю",
+      "Alina, I love you",
+      "Alina, je t'aime",
+      "Alina, te amo",
+      "Alina, ti amo",
+      "Alina, ich liebe dich",
+      "アリーナ、愛してる",
+      "알리나, 사랑해",
+      "阿丽娜，我爱你",
+      "Alina, eu te amo",
+      "Alina, seni seviyorum",
+      "Alina, kocham cię",
+      "Alino, miluji tě",
+      "Alina, jag älskar dig",
+      "Alina, jeg elsker deg",
+      "Alina, ik hou van jou",
+      "Αλίνα, σ' αγαπώ",
+      "ألينا، أحبك",
+      "ალინა, მიყვარხარ",
+      "Ալինա, ես քեզ սիրում եմ",
+      "Alina, rakastan sinua",
+      "Alina, szeretlek",
+      "Alina, te iubesc",
+      "อาลีน่า ฉันรักคุณ",
+      "अलीना, मैं तुमसे प्यार करता हूँ"
+    ];
+
+    const colors = [
+      "#ff4d79",
+      "#ff7597",
+      "#ff99b6",
+      "#ff2a5f",
+      "#ffd1dc",
+      "#ff66a3"
+    ];
+
+    // Сцена, камера, рендерер
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 0.2, 4.2);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    document.body.appendChild(renderer.domElement);
+
+    // Управление камерой (свайпы + зум)
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.enablePan = false;
+    controls.minDistance = 2.2;
+    controls.maxDistance = 7.5;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 1.2;
+
+    // Создание текстуры с текстом
+    function createTextMaterial(text, color) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512;
+      canvas.height = 128;
+      const ctx = canvas.getContext('2d');
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.font = '600 34px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      // Свечение текста
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 18;
+      ctx.fillStyle = color;
+      ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+
+      // Более яркий центр букв
+      ctx.shadowBlur = 4;
+      ctx.fillStyle = '#fff5f8';
+      ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+
+      const texture = new THREE.CanvasTexture(canvas);
+      texture.needsUpdate = true;
+
+      return new THREE.SpriteMaterial({
+        map: texture,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending
+      });
+    }
+
+    const materials = phrases.map((phrase, idx) =>
+      createTextMaterial(phrase, colors[idx % colors.length])
+    );
+
+    // Генерация точек на поверхности 3D-сердца (уравнение Таубина)
+    function heartImplicit(x, y, z) {
+      const a = x * x + (9 / 4) * z * z + y * y - 1;
+      return a * a * a - x * x * y * y * y - (9 / 80) * z * z * y * y * y;
+    }
+
+    const heartGroup = new THREE.Group();
+    scene.add(heartGroup);
+
+    const spritesData = [];
+    const totalSprites = 180;
+    let attempts = 0;
+
+    while (spritesData.length < totalSprites && attempts < 60000) {
+      attempts++;
+      const x = (Math.random() * 2 - 1) * 1.3;
+      const y = (Math.random() * 2 - 1) * 1.3;
+      const z = (Math.random() * 2 - 1) * 0.9;
+
+      const val = heartImplicit(x, y, z);
+      // Берем точки близко к поверхности, чтобы контур сердца был четким
+      if (val < 0 && val > -0.06) {
+        const mat = materials[spritesData.length % materials.length];
+        const sprite = new THREE.Sprite(mat);
+
+        const basePos = new THREE.Vector3(x * 1.35, y * 1.35, z * 1.35);
+        sprite.position.copy(basePos);
+
+        const baseScale = 0.52 + Math.random() * 0.25;
+        sprite.scale.set(baseScale, baseScale * 0.25, 1);
+
+        heartGroup.add(sprite);
+        spritesData.push({
+          sprite,
+          basePos,
+          dir: basePos.clone().normalize(),
+          phase: Math.random() * Math.PI * 2,
+          baseScale
+        });
+      }
+    }
+
+    // Фоновые мерцающие частицы
+    const starGeo = new THREE.BufferGeometry();
+    const starCount = 300;
+    const starPositions = new Float32Array(starCount * 3);
+    for (let i = 0; i < starCount; i++) {
+      starPositions[i * 3] = (Math.random() - 0.5) * 18;
+      starPositions[i * 3 + 1] = (Math.random() - 0.5) * 18;
+      starPositions[i * 3 + 2] = (Math.random() - 0.5) * 18;
+    }
+    starGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+    const starMat = new THREE.PointsMaterial({
+      color: 0xffa6c9,
+      size: 0.04,
+      transparent: true,
+      opacity: 0.6
+    });
+    const stars = new THREE.Points(starGeo, starMat);
+    scene.add(stars);
+
+    // Эффект пульсации по тапу
+    let pulseStrength = 0;
+    let pointerDownPos = { x: 0, y: 0 };
+
+    window.addEventListener('pointerdown', (e) => {
+      pointerDownPos = { x: e.clientX, y: e.clientY };
+    });
+
+    window.addEventListener('pointerup', (e) => {
+      const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+      if (dist < 10) {
+        pulseStrength = 1.0;
+        const hint = document.getElementById('hint');
+        if (hint) hint.style.opacity = '0';
+      }
+    });
+
+    // Анимация
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+
+      // Плавное затухание импульса от тапа
+      pulseStrength *= 0.92;
+
+      // Естественное сердцебиение
+      const beat = 1 + 0.03 * Math.sin(t * 3.2) + 0.015 * Math.sin(t * 6.4);
+
+      for (let i = 0; i < spritesData.length; i++) {
+        const item = spritesData[i];
+        const floatOffset = Math.sin(t * 1.5 + item.phase) * 0.025;
+        const expand = beat + pulseStrength * 0.35;
+
+        item.sprite.position.copy(item.basePos)
+          .multiplyScalar(expand)
+          .addScaledVector(item.dir, floatOffset);
+
+        const s = item.baseScale * (1 + pulseStrength * 0.18);
+        item.sprite.scale.set(s, s * 0.25, 1);
+      }
+
+      stars.rotation.y = t * 0.03;
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    animate();
+
+    // Адаптация под размер экрана (поворот телефона)
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>
